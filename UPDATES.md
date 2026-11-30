@@ -2,6 +2,17 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-11-30 · Verify US-05 for publication
+
+- Reviewed `frontend/src/bookings/BookingForm.jsx`, `frontend/src/bookings/BookingReview.jsx`, and `frontend/src/bookings/bookingReview.css`. The frontend build and all 21 Django tests passed using the existing frontend dependencies and in-memory SQLite test settings. The local homepage, catalogs, and booking CSRF endpoint returned HTTP 200.
+- The November 26 entry records the locked install and simulated review flow. A full browser-to-Django submission through the React review step remains pending.
+
+## 2026-11-26 · Add the US-05 booking review and Pending receipt
+
+- Updated `frontend/src/bookings/BookingForm.jsx` and added `frontend/src/bookings/BookingReview.jsx` and `frontend/src/bookings/bookingReview.css`. Customers can review booking details and add-on quantities, return to edit, and send the request explicitly. The receipt shows the booking ID and Pending status.
+- Passed the locked frontend install and production build and all 21 Django tests with in-memory SQLite. A synthetic DOM flow with stubbed responses covered draft retention, no request before confirmation, field error recovery, duplicate-click protection, and the Pending receipt. The local Vite preview, catalog, and CSRF endpoint responded with HTTP 200.
+- Browser-to-Django submission of the new review flow, staff assignment, owner-only status, itemized pricing, add-on persistence, and simulated checkout remain pending.
+
 ## 2026-11-26 · Complete the public ChefDate website experience
 
 - Added `frontend/src/HomePage.jsx` and updated `frontend/src/App.jsx`, `frontend/src/SiteHeader.jsx`, `frontend/src/styles.css`, and `frontend/index.html` to provide a public landing page, responsive cuisine and booking navigation, a cuisine-to-chef-to-booking journey, and page metadata.
