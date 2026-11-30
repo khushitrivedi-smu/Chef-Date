@@ -423,7 +423,7 @@ button:disabled { opacity: .7; cursor: wait; }
     gap: .15rem .5rem;
   }
 
-  .site-nav li:nth-last-child(-n + 2) {
+  .site-nav li:last-child {
     display: none;
   }
 

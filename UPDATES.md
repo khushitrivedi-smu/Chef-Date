@@ -2,6 +2,23 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-11-30 | Verify customer accounts and Booking Status for publication
+
+- Reviewed the account and booking changes. Passed the production frontend build, all 24 Django tests on in-memory SQLite, and the migration consistency check. The local preview served the updated header and returned HTTP 401 for anonymous booking-status requests.
+- Shared database migration and hosted verification remain pending.
+
+## 2026-11-30 | US-11 Booking Status beside Home
+
+- Moved Booking Status immediately after Home in `frontend/src/SiteHeader.jsx` and adjusted the mobile navigation in `frontend/src/styles.css` to keep Booking Status and Book visible.
+- Passed `npm ci --offline`, `npm run build`, and a rendered-header check for link order, route, and active state. The route and existing owner checks are part of the US-17 worktree. This follow-up did not repeat the live browser or account workflow checks.
+
+## 2026-11-26 | US-17 customer accounts and US-11 booking status
+
+- Added the Django customer account routes, validation, session handling, login throttling, profile fields, and a separate booking ownership relation in `backend/accounts/`. Wired those routes and assigned ownership from the authenticated customer session when creating a booking. Guest submissions keep the existing response and existing records remain unclaimed.
+- Updated `frontend/src/App.jsx` and `frontend/src/SiteHeader.jsx`, and added `frontend/src/accounts/` for signup, login, logout, profile, and owner-only booking status. The status page shows the assigned chef when the staff assignment feature is installed.
+- Passed the locked frontend build, all 24 Django tests on in-memory SQLite, and the migration consistency check. An isolated combined preview passed the build and all 27 tests with staff assignment included. Proxied HTTP requests and the Django Admin test client verified signup, profile, Pending receipt, staff confirmation, updated owner status and chef, logout, and sign-in. Backend tests denied other accounts access and verified CSRF and throttling.
+- Hosted deployment, migration on Neon, and a shared throttle cache for multiple production workers remain pending.
+
 ## 2026-11-26 · Complete the public ChefDate website experience
 
 - Added `frontend/src/HomePage.jsx` and updated `frontend/src/App.jsx`, `frontend/src/SiteHeader.jsx`, `frontend/src/styles.css`, and `frontend/index.html` to provide a public landing page, responsive cuisine and booking navigation, a cuisine-to-chef-to-booking journey, and page metadata.
