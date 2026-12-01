@@ -2,6 +2,12 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Validate the US-05 pages against Django
+
+- Passed `npm ci`, `npm run build`, and all 21 Django tests with `config.settings_test`. In Edge on the production frontend build and seeded in-memory SQLite, verified the home page at 375 and 1440 pixels, cuisine and chef navigation, and the direct booking route.
+- Verified that the review shows selected add-ons, returning to edit retains the entered values, and entering review or returning to edit sends no booking request. Confirming sent one synthetic request, returned HTTP 201, and displayed a Pending receipt. A separate request without a CSRF token returned HTTP 403.
+- Only `UPDATES.md` changed. The browser fixture seeded chefs and cuisines without database photos, so the catalog used bundled images. The implicit favicon request returned HTTP 404. Hosted verification remains pending.
+
 ## 2026-11-30 · Verify US-05 for publication
 
 - Reviewed `frontend/src/bookings/BookingForm.jsx`, `frontend/src/bookings/BookingReview.jsx`, and `frontend/src/bookings/bookingReview.css`. The frontend build and all 21 Django tests passed using the existing frontend dependencies and in-memory SQLite test settings. The local homepage, catalogs, and booking CSRF endpoint returned HTTP 200.
