@@ -87,7 +87,7 @@ uv run --locked python manage.py runserver 127.0.0.1:8000 --settings=config.sett
 
 Open [Reservations](http://127.0.0.1:8000/admin/bookings/booking/) and sign in with the account you created. The list includes Pending and Confirmed reservations. Open a Pending reservation, select an assigned chef, set the status to Confirmed, and save. Django requires chef assignment for a new confirmation. Staff need booking permissions to access the list, and only staff with change permission can confirm.
 
-The demo uses `backend/db.sqlite3-demo`. Run the booking frontend against the same Django server if you want its requests to appear in this list.
+The demo uses `backend/db.sqlite3-demo`. The **Admin** link in the website header opens the same reservation list through the local Vite proxy. For a hosted frontend on a separate origin, set `VITE_DJANGO_ORIGIN` to the HTTPS origin serving Django before building the frontend. Same-origin hosting should route `/admin/` and Django admin static assets to the backend. Provision hosted staff accounts separately with strong credentials.
 
 ## Use Neon PostgreSQL locally
 

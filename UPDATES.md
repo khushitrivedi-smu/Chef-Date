@@ -2,6 +2,12 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Link to Reservations from the US-06 top bar
+
+- Added the Admin link in `frontend/src/SiteHeader.jsx` and extended the local proxy in `frontend/vite.config.js` to serve Django Admin and its assets. Documented the hosted Django origin in `README.md`.
+- Passed `npm ci` and `npm run build`. In Edge at 375 and 1440 pixels, the Admin link was visible. The local route redirected anonymous visitors to login, served admin CSS, and opened the SQLite-backed reservations list after a CSRF-protected sign-in.
+- Hosted activation and verification remain pending. The local demo account stays in the isolated SQLite database.
+
 ## 2026-12-01 · Validate US-06 reservation administration
 
 - Updated `backend/bookings/admin.py` and added `admin_forms.py` to list reservations in Django Admin and require a chef for new confirmations. Updated `models.py` and added `migrations/0003_booking_assigned_chef.py` to persist the assignment while preserving existing reservations and preferred chefs. Documented the isolated setup in `README.md`.
