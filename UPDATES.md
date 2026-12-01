@@ -87,6 +87,12 @@ Entries are listed newest first. Each entry summarizes the change, the relevant 
 - Reviewed `frontend/src/bookings/BookingForm.jsx`, `frontend/src/bookings/BookingReview.jsx`, and `frontend/src/bookings/bookingReview.css`. The frontend build and all 21 Django tests passed using the existing frontend dependencies and in-memory SQLite test settings. The local homepage, catalogs, and booking CSRF endpoint returned HTTP 200.
 - The November 26 entry records the locked install and simulated review flow. A full browser-to-Django submission through the React review step remains pending.
 
+## 2026-11-26 · Verify the connected local booking and staff workflow
+
+- Started a local frontend preview on port 5174 with a temporary Vite proxy to the staff checkout on port 8001. Both use the isolated staff demo for booking data. No application source changed.
+- Submitted a fictitious booking through the local proxy with CSRF protection. The API returned HTTP 201 and a booking ID. The coordinator saw the Pending request in Django Admin, assigned a chef, and saved Confirmed. Verified the saved status and assignment in SQLite.
+- This check used HTTP requests and the Django test client. At the time of this check, hosted Neon, customer status tracking, and live email delivery still needed separate verification.
+
 ## 2026-11-26 · Add the US-05 booking review and Pending receipt
 
 - Updated `frontend/src/bookings/BookingForm.jsx` and added `frontend/src/bookings/BookingReview.jsx` and `frontend/src/bookings/bookingReview.css`. Customers can review booking details and add-on quantities, return to edit, and send the request explicitly. The receipt shows the booking ID and Pending status.
