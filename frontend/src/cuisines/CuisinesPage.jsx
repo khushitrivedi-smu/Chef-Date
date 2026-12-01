@@ -78,6 +78,9 @@ export function CuisinesPage({ cuisineSlug, onOpenCuisine, onSelectChef }) {
           unavailable={hasError}
           onSelectChef={(chef) => onSelectChef({ slug, name }, chef)}
         />
+        <button type="button" onClick={() => onSelectChef({ slug, name }, null)}>
+          Continue without a preferred chef
+        </button>
       </main>
     );
   }

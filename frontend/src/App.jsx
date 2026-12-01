@@ -36,8 +36,8 @@ export function App() {
     window.location.hash = `${cuisinesHash}/${cuisine.slug}`;
   }
 
-  function selectChef(cuisine, { slug, name }) {
-    setPreferences({ cuisine, chef: { slug, name } });
+  function selectChef(cuisine, chef) {
+    setPreferences({ cuisine, chef: chef && { slug: chef.slug, name: chef.name } });
     window.location.hash = '#booking';
   }
 

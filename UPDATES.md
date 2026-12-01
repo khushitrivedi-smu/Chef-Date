@@ -2,6 +2,10 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Continue a booking without a preferred chef
+
+- Added a cuisine-only booking option in `frontend/src/cuisines/CuisinesPage.jsx` and handled it in `frontend/src/App.jsx`. Passed the locked frontend install and production build. In Edge on an isolated in-memory SQLite demo, blocked the catalog, selected a cuisine without a chef, verified that the draft survived, and submitted a synthetic booking successfully.
+
 ## 2026-12-01 · Document the current booking workflow
 
 - Updated `README.md` with booking review and field validation, mobile Profile and owner status, add-on limits and staff visibility, and the migration required for existing installations.
