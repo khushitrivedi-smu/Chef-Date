@@ -9,7 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST
 
-from .forms import CustomerRegistrationForm
+from .forms import CustomerProfileForm, CustomerRegistrationForm
 
 ATTEMPT_LIMIT = 15
 ATTEMPT_WINDOW_SECONDS = 300
@@ -53,6 +53,28 @@ def profile(request):
     if not request.user.is_authenticated:
         return JsonResponse({'error': 'sign_in_required'}, status=401)
     return JsonResponse(profile_data(request.user))
+
+
+@require_POST
+@csrf_protect
+@never_cache
+def update_profile(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'sign_in_required'}, status=401)
+    if too_many_attempts(request, 'update-profile'):
+        return rate_limited()
+
+    form = CustomerProfileForm(request.POST, instance=request.user)
+    if not form.is_valid():
+        return form_errors(form)
+    try:
+        with transaction.atomic():
+            user = form.save(commit=False)
+            user.save(update_fields=['username', 'email'])
+    except IntegrityError:
+        form.add_error('username', 'Choose a different username.')
+        return form_errors(form)
+    return JsonResponse(profile_data(user))
 
 
 @require_POST

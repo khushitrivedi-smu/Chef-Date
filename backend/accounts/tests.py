@@ -68,6 +68,47 @@ class CustomerAccountTests(TestCase):
             'username': profile['username'], 'password': self.password,
         }).json(), profile)
 
+    def test_profile_edits_require_own_session_csrf_and_current_password(self):
+        url = reverse('customer-profile-update')
+        data = {
+            'username': 'updated-customer',
+            'email': 'updated@example.invalid',
+            'current_password': self.password,
+        }
+        self.assertEqual(self.client.post(url, data, headers=self.csrf_headers()).status_code, 401)
+        self.assertEqual(self.post_account('customer-register', self.registration).status_code, 201)
+        self.assertEqual(self.client.post(url, data).status_code, 403)
+        customer = get_user_model().objects.get(username=self.registration['username'])
+        other = get_user_model().objects.create_user(username='another-customer')
+        booking_id = self.post_booking().json()['id']
+
+        for field, value in (
+            ('current_password', 'incorrect'),
+            ('username', other.username),
+            ('email', 'invalid-email'),
+        ):
+            with self.subTest(field=field):
+                rejected = self.post_account('customer-profile-update', {**data, field: value})
+                self.assertEqual(rejected.status_code, 400)
+                self.assertIn(field, rejected.json()['errors'])
+                customer.refresh_from_db()
+                self.assertEqual(customer.username, self.registration['username'])
+                self.assertEqual(customer.email, self.registration['email'])
+
+        response = self.post_account('customer-profile-update', {
+            **data, 'user_id': other.pk, 'is_staff': True,
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {'username': data['username'], 'email': data['email']})
+        self.assertEqual(self.client.get(self.profile_url).json(), response.json())
+        customer.refresh_from_db()
+        other.refresh_from_db()
+        self.assertEqual(customer.username, data['username'])
+        self.assertEqual(customer.email, data['email'])
+        self.assertFalse(customer.is_staff)
+        self.assertEqual(other.username, 'another-customer')
+        self.assertEqual(self.client.get(self.status_url).json()['bookings'][0]['id'], booking_id)
+
     def test_booking_status_is_owned_by_session_and_updates(self):
         self.assertEqual(self.client.get(self.status_url).status_code, 401)
         guest = self.post_booking()

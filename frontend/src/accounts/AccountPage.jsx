@@ -1,17 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { getAccount, submitAccount } from './accountApi.js';
 import { CustomerBookingStatus } from './CustomerBookingStatus.jsx';
-
-function AccountField({ name, label, errors, ...props }) {
-  return (
-    <div className="field">
-      <label htmlFor={name}>{label}</label>
-      <input id={name} name={name} required aria-invalid={errors ? true : undefined}
-        aria-describedby={errors ? name + '-error' : undefined} {...props} />
-      {errors && <p className="field-error" id={name + '-error'}>{errors.join(' ')}</p>}
-    </div>
-  );
-}
+import { CustomerProfile } from './CustomerProfile.jsx';
+import { AccountField } from './AccountField.jsx';
 
 export function AccountPage({ statusPage }) {
   const [profile, setProfile] = useState(undefined);
@@ -77,10 +68,7 @@ export function AccountPage({ statusPage }) {
     content = (
       <>
         {statusPage ? <CustomerBookingStatus onSessionExpired={requireSignIn} /> : (
-          <>
-            <dl><dt>Username</dt><dd>{profile.username}</dd><dt>Email</dt><dd>{profile.email}</dd></dl>
-            <p><a href="#/status">View booking status</a></p>
-          </>
+          <CustomerProfile profile={profile} onSaved={setProfile} busy={busy} setBusy={setBusy} />
         )}
         <button type="button" disabled={busy} onClick={signOut}>Sign out</button>
       </>

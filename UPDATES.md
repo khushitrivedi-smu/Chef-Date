@@ -2,6 +2,11 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Let signed-in users edit their profile
+
+- Added username and email editing with current-password verification in `backend/accounts/forms.py`, `views.py`, and `urls.py`. The endpoint uses the signed-in account, CSRF protection, and throttling. Updated `AccountPage.jsx` and added `AccountField.jsx` and `CustomerProfile.jsx` in `frontend/src/accounts/`. Documented the flow in `README.md`.
+- Expanded `backend/accounts/tests.py` to cover anonymous and CSRF denial, invalid email, incorrect password, duplicate username, and preservation of booking ownership. All 33 Django tests passed on in-memory SQLite. The locked frontend install and build passed. Edge verified wrong-password feedback, successful edits, and persistence after reload.
+
 ## 2026-12-01 · Verify the updated local website
 
 - Updated the local preview on port 5173 to serve GitHub main. Applied booking migration `0004_booking_add_on_quantities` to a separate SQLite copy. Verified the existing booking IDs, database integrity, foreign keys, and staff account.
