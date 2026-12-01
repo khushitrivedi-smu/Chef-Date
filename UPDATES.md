@@ -2,6 +2,12 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Recheck the final local website
+
+- Passed the locked frontend install and production build, all 33 Django tests on in-memory SQLite, the migration consistency check, and the check for pending migrations in the local demo.
+- In Edge, used synthetic data to verify booking review, invalid phone and event-time feedback, catalog outage fallback, persisted add-ons, profile editing, and automatic updates after staff confirmation. Verified Admin access and sign-in on the original local preview URL.
+- Verified that prior feature and validation commits are on GitHub main. This pass required only the history update. Hosted verification remains pending.
+
 ## 2026-12-01 · Explain and refresh customer booking status
 
 - Updated `frontend/src/accounts/CustomerBookingStatus.jsx` and `README.md` to explain Pending and Confirmed and refresh visible status every 30 seconds. The page continues to use the owner-only endpoint and show the assigned chef.
