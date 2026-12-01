@@ -80,7 +80,7 @@ Django generates a temporary secret key for each process during local developmen
 2. Add Cleaning or Waitstaff if needed. Each unit covers up to five guests. The maximum for each add-on is the guest count divided by five, rounded up.
 3. Select **Review booking**. Use **Edit details** to correct the request, or **Confirm and send request** to submit it. Django verifies the values and saves valid requests as **Pending**, with the selected add-on quantities. Invalid fields are highlighted and the entered details stay in the form.
 
-Django checks email format and accepts phone numbers with 7 to 15 digits, an optional leading plus sign, and common separators. Names can use international letters and punctuation. The **Profile** link is available on desktop and mobile. Use **Edit account details** to change your username or email, then enter your current password to save. Sign in before submitting a booking to track it under **Booking Status**.
+Django checks email format and accepts phone numbers with 7 to 15 digits, an optional leading plus sign, and common separators. Names can use international letters and punctuation. The **Profile** link is available on desktop and mobile. Use **Edit account details** to change your username or email, then enter your current password to save. Sign in before submitting a booking to track it under **Booking Status**. The page explains Pending and Confirmed, shows the assigned chef when available, and refreshes every 30 seconds while visible. Use **Refresh status** to check immediately.
 
 ## Review reservations in Django Admin
 

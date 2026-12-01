@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
+const refreshInterval = 30_000;
+const statusDetails = {
+  Pending: 'Your request is awaiting staff confirmation.',
+  Confirmed: 'Staff have confirmed your reservation.',
+};
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 export function CustomerBookingStatus({ onSessionExpired }) {
@@ -32,6 +37,13 @@ export function CustomerBookingStatus({ onSessionExpired }) {
     return () => controller.abort();
   }, [attempt, onSessionExpired]);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (!document.hidden) setAttempt((value) => value + 1);
+    }, refreshInterval);
+    return () => clearInterval(interval);
+  }, []);
+
   function refresh() {
     setResult(null);
     setAttempt((value) => value + 1);
@@ -50,6 +62,7 @@ export function CustomerBookingStatus({ onSessionExpired }) {
           <li key={booking.id}>
             <strong>Booking #{booking.id} - {booking.status}</strong>
             <p>{booking.cuisine} | {dateFormat.format(new Date(booking.event_at))}</p>
+            {statusDetails[booking.status] && <p>{statusDetails[booking.status]}</p>}
             {booking.chef && <p>Assigned chef: {booking.chef}</p>}
           </li>
         ))}

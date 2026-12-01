@@ -2,6 +2,11 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Explain and refresh customer booking status
+
+- Updated `frontend/src/accounts/CustomerBookingStatus.jsx` and `README.md` to explain Pending and Confirmed and refresh visible status every 30 seconds. The page continues to use the owner-only endpoint and show the assigned chef.
+- Passed the locked frontend install, production build, and all 33 Django tests on in-memory SQLite. In Edge, confirmed a synthetic booking in Django Admin and verified that the customer page showed Confirmed and the assigned chef after the next automatic refresh. No schema migration is needed. Hosted verification remains pending.
+
 ## 2026-12-01 · Let signed-in users edit their profile
 
 - Added username and email editing with current-password verification in `backend/accounts/forms.py`, `views.py`, and `urls.py`. The endpoint uses the signed-in account, CSRF protection, and throttling. Updated `AccountPage.jsx` and added `AccountField.jsx` and `CustomerProfile.jsx` in `frontend/src/accounts/`. Documented the flow in `README.md`.
