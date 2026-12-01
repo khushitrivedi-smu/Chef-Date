@@ -2,6 +2,12 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Validate US-06 reservation administration
+
+- Updated `backend/bookings/admin.py` and added `admin_forms.py` to list reservations in Django Admin and require a chef for new confirmations. Updated `models.py` and added `migrations/0003_booking_assigned_chef.py` to persist the assignment while preserving existing reservations and preferred chefs. Documented the isolated setup in `README.md`.
+- Added `backend/bookings/test_staff_assignment.py`. All 30 Django tests passed on in-memory SQLite with `config.settings_test`. The migration consistency check found no pending changes. Tests covered login, access to Pending and Confirmed reservations, permission and CSRF denials, and validation before confirmation.
+- Applied the migration to a fresh isolated local SQLite demo. In Edge, submitted a synthetic reservation through the booking API, signed in through the admin login, verified missing-chef rejection, assigned a chef, and verified Confirmed after reload. The demo account exists only in the local SQLite database. Hosted migration and verification remain pending.
+
 ## 2026-11-30 | Verify customer accounts and Booking Status for publication
 
 - Reviewed the account and booking changes. Passed the production frontend build, all 24 Django tests on in-memory SQLite, and the migration consistency check. The local preview served the updated header and returned HTTP 401 for anonymous booking-status requests.

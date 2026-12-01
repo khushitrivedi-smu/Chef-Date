@@ -74,6 +74,21 @@ Open the [booking form](http://127.0.0.1:5173/). To review a synthetic booking, 
 
 Django generates a temporary secret key for each process during local development. If you need a stable key across restarts, set `DJANGO_SECRET_KEY` in your environment and keep the value private.
 
+## Review reservations in Django Admin
+
+For an isolated local demo, run these commands from `backend/`:
+
+```powershell
+uv run --locked python manage.py migrate --settings=config.settings_demo
+uv run --locked python manage.py seed_demo_catalog --settings=config.settings_demo
+uv run --locked python manage.py createsuperuser --settings=config.settings_demo
+uv run --locked python manage.py runserver 127.0.0.1:8000 --settings=config.settings_demo
+```
+
+Open [Reservations](http://127.0.0.1:8000/admin/bookings/booking/) and sign in with the account you created. The list includes Pending and Confirmed reservations. Open a Pending reservation, select an assigned chef, set the status to Confirmed, and save. Django requires chef assignment for a new confirmation. Staff need booking permissions to access the list, and only staff with change permission can confirm.
+
+The demo uses `backend/db.sqlite3-demo`. Run the booking frontend against the same Django server if you want its requests to appear in this list.
+
 ## Use Neon PostgreSQL locally
 
 From `backend/`, run `Copy-Item .env.example .env` if `.env` does not already exist. Replace the example `DATABASE_URL` with the direct connection URL for your Neon development branch. Git ignores `.env`. A `DATABASE_URL` set in the process environment takes precedence over the file. Django verifies the server’s TLS certificate and hostname.

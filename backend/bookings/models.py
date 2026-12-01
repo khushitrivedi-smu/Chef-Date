@@ -23,6 +23,13 @@ class Booking(models.Model):
         blank=True,
         editable=False,
     )
+    assigned_chef = models.ForeignKey(
+        'catalog.Chef',
+        on_delete=models.PROTECT,
+        related_name='assigned_bookings',
+        null=True,
+        blank=True,
+    )
     allergy_notes = models.TextField(blank=True)
     status = models.CharField(
         max_length=9,
