@@ -2,6 +2,12 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Verify US-05 and US-06 together for main
+
+- Integrated the published booking review and reservation administration commits. Resolved `UPDATES.md` by preserving both branches’ verification entries. The merge required no further application changes.
+- Passed the locked frontend install and production build, all 30 Django tests under `config.settings_test`, and the migration consistency check. In Edge with the isolated local SQLite demo, verified that review and edit sent no booking request, explicit confirmation produced a Pending reservation, and the Admin link opened the staff workflow. Verified that confirming without a chef failed and that assigning a chef and confirming persisted after reload.
+- Hosted deployment and database migration remain pending.
+
 ## 2026-12-01 · Link to Reservations from the US-06 top bar
 
 - Added the Admin link in `frontend/src/SiteHeader.jsx` and extended the local proxy in `frontend/vite.config.js` to serve Django Admin and its assets. Documented the hosted Django origin in `README.md`.
@@ -13,6 +19,12 @@ Entries are listed newest first. Each entry summarizes the change, the relevant 
 - Updated `backend/bookings/admin.py` and added `admin_forms.py` to list reservations in Django Admin and require a chef for new confirmations. Updated `models.py` and added `migrations/0003_booking_assigned_chef.py` to persist the assignment while preserving existing reservations and preferred chefs. Documented the isolated setup in `README.md`.
 - Added `backend/bookings/test_staff_assignment.py`. All 30 Django tests passed on in-memory SQLite with `config.settings_test`. The migration consistency check found no pending changes. Tests covered login, access to Pending and Confirmed reservations, permission and CSRF denials, and validation before confirmation.
 - Applied the migration to a fresh isolated local SQLite demo. In Edge, submitted a synthetic reservation through the booking API, signed in through the admin login, verified missing-chef rejection, assigned a chef, and verified Confirmed after reload. The demo account exists only in the local SQLite database. Hosted migration and verification remain pending.
+
+## 2026-12-01 · Validate the US-05 pages against Django
+
+- Passed `npm ci`, `npm run build`, and all 21 Django tests with `config.settings_test`. In Edge on the production frontend build and seeded in-memory SQLite, verified the home page at 375 and 1440 pixels, cuisine and chef navigation, and the direct booking route.
+- Verified that the review shows selected add-ons, returning to edit retains the entered values, and entering review or returning to edit sends no booking request. Confirming sent one synthetic request, returned HTTP 201, and displayed a Pending receipt. A separate request without a CSRF token returned HTTP 403.
+- Only `UPDATES.md` changed. The browser fixture seeded chefs and cuisines without database photos, so the catalog used bundled images. The implicit favicon request returned HTTP 404. Hosted verification remains pending.
 
 ## 2026-11-30 | Verify customer accounts and Booking Status for publication
 
@@ -30,6 +42,16 @@ Entries are listed newest first. Each entry summarizes the change, the relevant 
 - Updated `frontend/src/App.jsx` and `frontend/src/SiteHeader.jsx`, and added `frontend/src/accounts/` for signup, login, logout, profile, and owner-only booking status. The status page shows the assigned chef when the staff assignment feature is installed.
 - Passed the locked frontend build, all 24 Django tests on in-memory SQLite, and the migration consistency check. An isolated combined preview passed the build and all 27 tests with staff assignment included. Proxied HTTP requests and the Django Admin test client verified signup, profile, Pending receipt, staff confirmation, updated owner status and chef, logout, and sign-in. Backend tests denied other accounts access and verified CSRF and throttling.
 - Hosted deployment, migration on Neon, and a shared throttle cache for multiple production workers remain pending.
+## 2026-11-30 · Verify US-05 for publication
+
+- Reviewed `frontend/src/bookings/BookingForm.jsx`, `frontend/src/bookings/BookingReview.jsx`, and `frontend/src/bookings/bookingReview.css`. The frontend build and all 21 Django tests passed using the existing frontend dependencies and in-memory SQLite test settings. The local homepage, catalogs, and booking CSRF endpoint returned HTTP 200.
+- The November 26 entry records the locked install and simulated review flow. A full browser-to-Django submission through the React review step remains pending.
+
+## 2026-11-26 · Add the US-05 booking review and Pending receipt
+
+- Updated `frontend/src/bookings/BookingForm.jsx` and added `frontend/src/bookings/BookingReview.jsx` and `frontend/src/bookings/bookingReview.css`. Customers can review booking details and add-on quantities, return to edit, and send the request explicitly. The receipt shows the booking ID and Pending status.
+- Passed the locked frontend install and production build and all 21 Django tests with in-memory SQLite. A synthetic DOM flow with stubbed responses covered draft retention, no request before confirmation, field error recovery, duplicate-click protection, and the Pending receipt. The local Vite preview, catalog, and CSRF endpoint responded with HTTP 200.
+- Browser-to-Django submission of the new review flow, staff assignment, owner-only status, itemized pricing, add-on persistence, and simulated checkout remain pending.
 
 ## 2026-11-26 · Complete the public ChefDate website experience
 
