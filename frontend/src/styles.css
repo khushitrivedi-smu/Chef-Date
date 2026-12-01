@@ -423,10 +423,6 @@ button:disabled { opacity: .7; cursor: wait; }
     gap: .15rem .5rem;
   }
 
-  .site-nav li:last-child {
-    display: none;
-  }
-
   .promise-strip {
     grid-template-columns: 1fr;
   }

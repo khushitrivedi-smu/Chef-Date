@@ -2,6 +2,10 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Restore Profile in mobile navigation
+
+- Removed the rule in `frontend/src/styles.css` that hid the last item in the top bar. Edge showed Profile at 375 and 1440 pixels with no horizontal overflow. Passed the locked frontend install and production build.
+
 ## 2026-12-01 · Verify US-05 and US-06 together for main
 
 - Integrated the published booking review and reservation administration commits. Resolved `UPDATES.md` by preserving both branches’ verification entries. The merge required no further application changes.
