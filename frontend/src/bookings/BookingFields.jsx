@@ -9,7 +9,7 @@ const contactFields = [
 const eventFields = [
   { name: 'event_address', label: 'Event address', autoComplete: 'street-address', maxLength: 255, wide: true },
   { name: 'event_at', label: 'Date and time', type: 'datetime-local', hint: 'Uses your device’s time zone.' },
-  { name: 'guest_count', label: 'Guests', type: 'number', min: 1, step: 1 },
+  { name: 'guest_count', label: 'Guests', type: 'number', min: 1, max: 2147483647, step: 1 },
   { name: 'cuisine_type', label: 'Preferred cuisine', maxLength: 100 },
   { name: 'allergy_notes', label: 'Allergy notes', maxLength: 1000, multiline: true, wide: true },
 ];
@@ -18,6 +18,10 @@ const fieldMessages = {
   required: 'This field is required.',
   invalid: 'Enter a valid value.',
   invalid_type: 'Enter a valid value.',
+  invalid_characters: 'Remove unsupported control characters.',
+  invalid_name: 'Enter a name with letters and without digits.',
+  invalid_phone: 'Enter a phone number with 7 to 15 digits.',
+  past_event: 'Choose a future date and time.',
   min_value: 'Enter a number of guests greater than zero.',
   max_value: 'Enter a smaller number.',
   max_length: 'Shorten this value and try again.',

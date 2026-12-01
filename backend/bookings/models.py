@@ -31,6 +31,7 @@ class Booking(models.Model):
         blank=True,
     )
     allergy_notes = models.TextField(blank=True)
+    add_on_quantities = models.JSONField(default=dict, blank=True, editable=False)
     status = models.CharField(
         max_length=9,
         choices=BookingStatus.choices,

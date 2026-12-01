@@ -2,6 +2,12 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Validate booking inputs and retain requested add-ons
+
+- Updated `backend/bookings/forms.py` and added `input_validation.py` for future event dates, phone format, guest count, international text, and catalog-based add-on quantity checks. Updated `models.py`, `admin.py`, and `admin_forms.py` and added migration `0004_booking_add_on_quantities.py` so staff can see requested add-ons and guest-count edits preserve the quantity limit.
+- Updated `frontend/src/bookings/BookingFields.jsx`, `BookingForm.jsx`, and `BookingAddOns.jsx` for field feedback and add-on submission. Expanded `backend/bookings/tests.py` for rejected input, international text, and authorized display.
+- All 32 Django tests passed in in-memory SQLite, and the migration consistency check found no missing migrations. Rehearsed the migration with an existing synthetic booking. Passed the locked frontend install and production build. In Edge, verified field errors for an invalid phone and past date, draft retention and correction, and the saved add-on in Admin. Hosted migration and verification remain pending.
+
 ## 2026-12-01 · Restore Profile in mobile navigation
 
 - Removed the rule in `frontend/src/styles.css` that hid the last item in the top bar. Edge showed Profile at 375 and 1440 pixels with no horizontal overflow. Passed the locked frontend install and production build.

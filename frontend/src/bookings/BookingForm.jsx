@@ -65,6 +65,9 @@ export function BookingForm({ hidden, preferredCuisine, preferredChef, onBrowseC
       .filter(([, quantity]) => quantity > 0 && addOnDraft.maxQuantity > 0)
       .map(([slug, quantity]) => ({ slug, name: slug[0].toUpperCase() + slug.slice(1), quantity }));
 
+    if (addOns.length) {
+      payload.add_on_quantities = Object.fromEntries(addOns.map(({ slug, quantity }) => [slug, quantity]));
+    }
     setFeedback(null);
     setReview({ payload, chefName: preferredChef?.name, addOns });
   }
@@ -132,6 +135,7 @@ export function BookingForm({ hidden, preferredCuisine, preferredChef, onBrowseC
         />
 
         <BookingAddOns
+          errors={fields?.add_on_quantities}
           maxQuantity={addOnDraft.maxQuantity}
           quantities={addOnDraft.quantities}
           onQuantityChange={addOnDraft.setQuantity}

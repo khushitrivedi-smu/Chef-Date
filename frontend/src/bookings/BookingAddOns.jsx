@@ -35,7 +35,7 @@ export function useBookingAddOnDraft() {
   return { ...draft, handleGuestCountChange, setQuantity, reset: () => setDraft(emptyDraft) };
 }
 
-export function BookingAddOns({ maxQuantity, quantities, onQuantityChange }) {
+export function BookingAddOns({ maxQuantity, quantities, onQuantityChange, errors }) {
   const [addOns, setAddOns] = useState(null);
   const [unavailable, setUnavailable] = useState(false);
 
@@ -59,12 +59,13 @@ export function BookingAddOns({ maxQuantity, quantities, onQuantityChange }) {
   return (
     <fieldset>
       <legend>Optional add-ons</legend>
+      {errors?.length > 0 && <p className="field-error" role="alert">Check the add-on quantities for your guest count.</p>}
       {unavailable && <p role="status">Add-ons are temporarily unavailable.</p>}
       {!unavailable && !addOns && <p role="status">Loading add-ons…</p>}
       {addOns?.length === 0 && <p role="status">No add-ons are available.</p>}
       {addOns?.length > 0 && (
         <>
-          <p className="field-hint">Each add-on unit covers up to {guestsPerAddOn} guests. Selections are for this draft only.</p>
+          <p className="field-hint">Each add-on unit covers up to {guestsPerAddOn} guests. Your selections will be included with your request.</p>
           <p className="field-hint" role="status">
             {maxQuantity > 0 ? `Maximum per add-on for this booking: ${maxQuantity}.` : 'Enter the number of guests to choose add-ons.'}
           </p>
