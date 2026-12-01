@@ -2,6 +2,11 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Document the current booking workflow
+
+- Updated `README.md` with booking review and field validation, mobile Profile and owner status, add-on limits and staff visibility, and the migration required for existing installations.
+- Checked Markdown file references, the migration filename, and the documentation diff. No runtime code changed.
+
 ## 2026-12-01 · Validate booking inputs and retain requested add-ons
 
 - Updated `backend/bookings/forms.py` and added `input_validation.py` for future event dates, phone format, guest count, international text, and catalog-based add-on quantity checks. Updated `models.py`, `admin.py`, and `admin_forms.py` and added migration `0004_booking_add_on_quantities.py` so staff can see requested add-ons and guest-count edits preserve the quantity limit.

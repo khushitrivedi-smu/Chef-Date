@@ -70,9 +70,17 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the [booking form](http://127.0.0.1:5173/). To review a synthetic booking, create a local development account with `uv run python manage.py createsuperuser` from `backend/` and sign in to [Django Admin](http://127.0.0.1:8000/admin/).
+Open the [ChefDate website](http://127.0.0.1:5173/) and choose **Book** in the top bar.
 
 Django generates a temporary secret key for each process during local development. If you need a stable key across restarts, set `DJANGO_SECRET_KEY` in your environment and keep the value private.
+
+## Request and track a booking
+
+1. Choose a cuisine and optionally a preferred chef. Enter a future event date, contact details, and a positive whole-number guest count.
+2. Add Cleaning or Waitstaff if needed. Each unit covers up to five guests. The maximum for each add-on is the guest count divided by five, rounded up.
+3. Select **Review booking**. Use **Edit details** to correct the request, or **Confirm and send request** to submit it. Django verifies the values and saves valid requests as **Pending**, with the selected add-on quantities. Invalid fields are highlighted and the entered details stay in the form.
+
+Django checks email format and accepts phone numbers with 7 to 15 digits, an optional leading plus sign, and common separators. Names can use international letters and punctuation. The **Profile** link is available on desktop and mobile. Sign in before submitting a booking to track it under **Booking Status**.
 
 ## Review reservations in Django Admin
 
@@ -85,7 +93,7 @@ uv run --locked python manage.py createsuperuser --settings=config.settings_demo
 uv run --locked python manage.py runserver 127.0.0.1:8000 --settings=config.settings_demo
 ```
 
-Open [Reservations](http://127.0.0.1:8000/admin/bookings/booking/) and sign in with the account you created. The list includes Pending and Confirmed reservations. Open a Pending reservation, select an assigned chef, set the status to Confirmed, and save. Django requires chef assignment for a new confirmation. Staff need booking permissions to access the list, and only staff with change permission can confirm.
+Open [Reservations](http://127.0.0.1:8000/admin/bookings/booking/) and sign in with the account you created. The list includes Pending and Confirmed reservations. The reservation detail shows saved quantities under **Requested add-ons**. Open a Pending reservation, select an assigned chef, set the status to Confirmed, and save. Django requires chef assignment for a new confirmation. Staff need booking permissions to access the list, and only staff with change permission can confirm.
 
 The demo uses `backend/db.sqlite3-demo`. The **Admin** link in the website header opens the same reservation list through the local Vite proxy. For a hosted frontend on a separate origin, set `VITE_DJANGO_ORIGIN` to the HTTPS origin serving Django before building the frontend. Same-origin hosting should route `/admin/` and Django admin static assets to the backend. Provision hosted staff accounts separately with strong credentials.
 
@@ -93,7 +101,7 @@ The demo uses `backend/db.sqlite3-demo`. The **Admin** link in the website heade
 
 From `backend/`, run `Copy-Item .env.example .env` if `.env` does not already exist. Replace the example `DATABASE_URL` with the direct connection URL for your Neon development branch. Git ignores `.env`. A `DATABASE_URL` set in the process environment takes precedence over the file. Django verifies the server’s TLS certificate and hostname.
 
-Once Django is configured for your development branch, apply and list the initial migrations from `backend/`.
+Once Django is configured for your development branch, apply and list the migrations from `backend/`. Verify the target database before running the migration. Existing installations need booking migration `0004_booking_add_on_quantities` before running this version. Existing reservations start with an empty add-on selection.
 
 ```powershell
 uv run python manage.py migrate
