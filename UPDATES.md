@@ -2,6 +2,12 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Verify the updated local website
+
+- Updated the local preview on port 5173 to serve GitHub main. Applied booking migration `0004_booking_add_on_quantities` to a separate SQLite copy. Verified the existing booking IDs, database integrity, foreign keys, and staff account.
+- In Edge, verified the mobile and desktop Admin link, anonymous redirect, sign-in, and the reservations list. Verified that the booking draft survived an unavailable catalog, that a nonexistent local time was rejected, and that a corrected cuisine-only reservation was accepted.
+- Only this history entry changed. Hosted deployment and database verification remain pending.
+
 ## 2026-12-01 · Reject incomplete or nonexistent booking times
 
 - Updated `backend/bookings/forms.py` and `backend/bookings/tests.py` to reject a date without a time. Updated `frontend/src/bookings/BookingForm.jsx` and `BookingFields.jsx` to show an error when a local wall-clock time falls in a daylight-saving gap.
