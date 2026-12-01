@@ -4,6 +4,13 @@ import { BookingFields } from './BookingFields.jsx';
 import { BookingReview } from './BookingReview.jsx';
 import { createBooking } from './bookingApi.js';
 
+function matchesLocalEventTime(date, value) {
+  if (Number.isNaN(date.getTime())) return false;
+  // Date normalizes a time in a daylight-saving gap to a different wall-clock time.
+  const localTime = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+  return localTime.toISOString().startsWith(value);
+}
+
 export function BookingForm({ hidden, preferredCuisine, preferredChef, onBrowseCuisines, onClearCuisine }) {
   const [submitting, setSubmitting] = useState(false);
   const [reviewDraft, setReview] = useState(null);
@@ -55,8 +62,9 @@ export function BookingForm({ hidden, preferredCuisine, preferredChef, onBrowseC
     payload.cuisine_type = preferredCuisine;
     if (preferredChef?.slug) payload.preferred_chef_slug = preferredChef.slug;
     const eventDate = new Date(payload.event_at);
-    if (Number.isNaN(eventDate.getTime())) {
-      setFeedback({ type: 'error', fields: { event_at: ['invalid'] } });
+    if (!matchesLocalEventTime(eventDate, payload.event_at)) {
+      setFeedback({ type: 'error', fields: { event_at: ['invalid_event_time'] } });
+      form.elements.event_at.focus();
       return;
     }
     payload.event_at = eventDate.toISOString();

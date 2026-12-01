@@ -162,6 +162,7 @@ class BookingCreationTests(TestCase):
             ('customer_phone', '+1 (902 555-0100', 'invalid_phone'),
             ('event_address', '42\x01 Example Street', 'invalid_characters'),
             ('event_at', '2020-01-01T18:00:00Z', 'past_event'),
+            ('event_at', '2035-09-01', 'invalid_event_time'),
             ('guest_count', 1.5, 'invalid_type'),
             ('guest_count', '6', 'invalid_type'),
             ('guest_count', 2_147_483_648, 'max_value'),

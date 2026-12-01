@@ -51,6 +51,9 @@ class BookingForm(forms.ModelForm):
         return validate_text(self.cleaned_data['allergy_notes'], multiline=True)
 
     def clean_event_at(self):
+        submitted_value = self.data.get('event_at')
+        if isinstance(submitted_value, str) and not re.search(r'[Tt ]\d{1,2}:\d{2}', submitted_value):
+            raise forms.ValidationError('Include the event date and time.', code='invalid_event_time')
         try:
             event_at = self.cleaned_data['event_at'].astimezone(timezone.utc)
         except OverflowError:

@@ -2,6 +2,11 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Reject incomplete or nonexistent booking times
+
+- Updated `backend/bookings/forms.py` and `backend/bookings/tests.py` to reject a date without a time. Updated `frontend/src/bookings/BookingForm.jsx` and `BookingFields.jsx` to show an error when a local wall-clock time falls in a daylight-saving gap.
+- All 32 Django tests passed on in-memory SQLite. The migration consistency check found no changes. The locked frontend install and production build passed. Edge verified that the invalid time sent no request and the corrected time was accepted. Hosted behavior remains unverified.
+
 ## 2026-12-01 · Continue a booking without a preferred chef
 
 - Added a cuisine-only booking option in `frontend/src/cuisines/CuisinesPage.jsx` and handled it in `frontend/src/App.jsx`. Passed the locked frontend install and production build. In Edge on an isolated in-memory SQLite demo, blocked the catalog, selected a cuisine without a chef, verified that the draft survived, and submitted a synthetic booking successfully.

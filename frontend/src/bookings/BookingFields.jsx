@@ -22,6 +22,7 @@ const fieldMessages = {
   invalid_name: 'Enter a name with letters and without digits.',
   invalid_phone: 'Enter a phone number with 7 to 15 digits.',
   past_event: 'Choose a future date and time.',
+  invalid_event_time: 'Enter a valid date and time for your time zone.',
   min_value: 'Enter a number of guests greater than zero.',
   max_value: 'Enter a smaller number.',
   max_length: 'Shorten this value and try again.',
