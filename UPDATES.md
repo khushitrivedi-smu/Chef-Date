@@ -2,6 +2,11 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Simplify the mobile website header
+
+- Updated `frontend/src/SiteHeader.jsx` and `frontend/src/styles.css` with a compact mobile header and a Book button on desktop. The mobile Menu links to Booking Status, Cuisines, Admin, and Profile.
+- Passed the locked frontend install and production build. In Edge at 320, 375, 768, and 1440 pixels, checked navigation access and layout. Verified keyboard opening and Escape dismissal with focus restoration, active Book state, and the Admin sign-in redirect.
+
 ## 2026-12-01 · Recheck the final local website
 
 - Passed the locked frontend install and production build, all 33 Django tests on in-memory SQLite, the migration consistency check, and the check for pending migrations in the local demo.
