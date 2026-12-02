@@ -78,6 +78,23 @@ html { scroll-behavior: smooth; }
   background: #173a2d;
 }
 
+.site-nav a.site-nav__profile {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid #b8c9bf;
+  border-radius: 50%;
+  color: #173a2d;
+}
+
+.site-nav a.site-nav__profile:hover {
+  background: #edf4ef;
+}
+
 .site-nav a:focus-visible,
 .site-nav__toggle:focus-visible {
   outline: 2px solid #27634f;

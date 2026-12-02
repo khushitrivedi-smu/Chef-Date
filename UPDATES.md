@@ -2,6 +2,11 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Keep Profile visible as a header icon
+
+- Updated `frontend/src/SiteHeader.jsx` and `frontend/src/styles.css` to place a labeled Profile icon directly in the header on mobile and desktop. The icon retains the existing Profile destination and current-page state.
+- Passed the locked frontend install and production build. In Edge at 320, 375, 768, and 1440 pixels, verified that Profile is visible without opening Menu, opens the correct page, and fits beside the other header controls. Also verified the remaining menu destinations and keyboard dismissal.
+
 ## 2026-12-01 · Simplify the mobile website header
 
 - Updated `frontend/src/SiteHeader.jsx` and `frontend/src/styles.css` with a compact mobile header and a Book button on desktop. The mobile Menu links to Booking Status, Cuisines, Admin, and Profile.
