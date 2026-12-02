@@ -2,6 +2,8 @@
 
 from .settings_base import *
 
+CHEFDATE_FRONTEND_ORIGIN = CHEFDATE_FRONTEND_ORIGIN or 'http://127.0.0.1:5173'
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',

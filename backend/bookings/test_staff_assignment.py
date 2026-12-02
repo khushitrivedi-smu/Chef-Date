@@ -102,7 +102,10 @@ class StaffAssignmentTests(TestCase):
         )
         url = reverse('admin:bookings_booking_changelist')
         login = self.client.get(url, follow=True)
-        self.assertContains(login, 'Log in')
+        self.assertContains(login, 'ChefDate Staff Sign-In')
+        self.assertContains(login, 'Back to ChefDate')
+        self.assertContains(login, 'bookings/staff_login.css')
+        self.assertNotContains(login, self.booking.customer_name)
 
         data = {'username': admin.username, 'next': url}
         headers = {'X-CSRFToken': self.client.cookies['csrftoken'].value}

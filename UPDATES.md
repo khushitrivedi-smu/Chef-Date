@@ -2,6 +2,11 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Brand the ChefDate staff sign in page
+
+- Added `backend/bookings/templates/bookings/staff_login.html` and its stylesheet in `backend/bookings/static/bookings/`. Configured the template and return link in `backend/config/urls.py`, `settings_base.py`, and `settings_demo.py`. Documented the public frontend origin in `README.md`.
+- Expanded the login check in `backend/bookings/test_staff_assignment.py`. All 33 Django tests passed using in-memory SQLite. Django found the new static asset. In Edge at 320, 375, and 1440 pixels, verified the branded layout, return link, and staff redirect to the reservation list. Hosted verification remains pending.
+
 ## 2026-12-01 · Provide customer and staff sign in choices
 
 - Updated `frontend/src/SiteHeader.jsx` and `frontend/src/styles.css` so the person icon opens Customer Profile and Staff Admin on desktop and mobile. Updated `README.md` with both entry points.
