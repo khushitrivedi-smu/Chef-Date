@@ -2,6 +2,11 @@
 
 Entries are listed newest first. Each entry summarizes the change, the relevant files, the checks performed, and any remaining work.
 
+## 2026-12-01 · Provide customer and staff sign in choices
+
+- Updated `frontend/src/SiteHeader.jsx` and `frontend/src/styles.css` so the person icon opens Customer Profile and Staff Admin on desktop and mobile. Updated `README.md` with both entry points.
+- Passed the locked frontend install, production build, and all 33 Django tests with in-memory SQLite. In Edge at 320, 375, 768, and 1440 pixels, checked dropdown bounds, keyboard focus, and both routes. Verified the staff login redirect and authorized access to reservations.
+
 ## 2026-12-01 · Keep Profile visible as a header icon
 
 - Updated `frontend/src/SiteHeader.jsx` and `frontend/src/styles.css` to place a labeled Profile icon directly in the header on mobile and desktop. The icon retains the existing Profile destination and current-page state.
